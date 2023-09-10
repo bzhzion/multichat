@@ -22,7 +22,7 @@ const Home: NextPage<HomeProps> = ({ url }) => {
       </p>
       <p>
         <a
-          href='https://github.com/ldlcol/multichat'
+          href='https://github.com/painteau/multichat'
           target='_blank'
           rel='noreferrer'
         >
@@ -38,7 +38,7 @@ Home.getInitialProps = ({ req }) => {
   if (req?.url) {
     url = `https://${req.headers.host}/ldlcol/camak/dealoc`;
   } else {
-    url = `${window.location.protocol}//${window.location.hostname}/ldlcol/camak/dealoc`;
+    url = `${window.location.protocol}//${window.location.hostname}/painteau/fourmisix/camak`;
   }
 
   return { url };
