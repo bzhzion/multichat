@@ -36,9 +36,9 @@ const Home: NextPage<HomeProps> = ({ url }) => {
 Home.getInitialProps = ({ req }) => {
   let url: string;
   if (req?.url) {
-    url = `https://${req.headers.host}/painteau/fourmisix/camak`;
+    url = `https://${req.headers.host}/zerator/mistermv/ponce`;
   } else {
-    url = `${window.location.protocol}//${window.location.hostname}/painteau/fourmisix/camak`;
+    url = `${window.location.protocol}//${window.location.hostname}/zerator/mistermv/ponce`;
   }
 
   return { url };
