@@ -3,17 +3,45 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  gap: 0.5rem;
+  // dvh : 100vh compte, sur mobile, la place cachée derrière les barres du navigateur.
+  min-height: 100dvh;
   width: 100%;
-  max-width: 1000px;
-  padding: 0px 24px;
+  max-width: 60rem;
   margin: 0 auto;
+  padding-block: max(1.5rem, env(safe-area-inset-top)) max(1.5rem, env(safe-area-inset-bottom));
+  padding-inline: max(clamp(1rem, 5vw, 1.5rem), env(safe-area-inset-left))
+    max(clamp(1rem, 5vw, 1.5rem), env(safe-area-inset-right));
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  line-height: 1.5;
+  text-align: center;
+
+  h1 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(2rem, 9vw, 3.5rem);
+    line-height: 1.1;
+  }
+
+  p {
+    margin: 0.5rem 0;
+    max-width: 40em;
+  }
 
   .url {
-    font-size: 16px;
-    padding: 3px 6px;
+    display: inline-block;
+    max-width: 100%;
+    font-size: 0.9em;
+    padding: 0.2em 0.5em;
     background-color: rgba(0, 0, 0, 0.6);
     border-radius: 6px;
+    // L'adresse d'exemple est longue : elle se coupe au lieu de déborder sur un téléphone.
+    overflow-wrap: anywhere;
+  }
+
+  a {
+    display: inline-block;
+    // Cible tactile d'au moins 44 px.
+    min-height: 44px;
+    padding: 0.6em 1em;
   }
 }
-

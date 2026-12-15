@@ -3,6 +3,27 @@
   flex-direction: column;
   // 100 % et non 100vw : 100vw compte la barre de défilement et fait déborder la page.
   width: 100%;
-  // 64 px au plus (overlay OBS en 1080p), plus petit sur un écran étroit.
-  font-size: clamp(1.5rem, 8vw, 4rem);
+  min-height: 100dvh;
+  // Suit la largeur de l'écran : environ 29 px sur un petit téléphone, 32 px sur un iPhone,
+  // 47 px sur une tablette, 64 px au plus dès 1200 px (overlay OBS en 1080p).
+  // Tout le reste du flux est en em.
+  font-size: clamp(1.5rem, 1rem + 4vw, 4rem);
+  line-height: 1.25;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+// En paysage sur un téléphone, la hauteur manque : le texte se règle sur elle.
+@media (orientation: landscape) and (max-height: 500px) {
+  .feed {
+    font-size: clamp(1.125rem, 7vh, 2rem);
+  }
+}
+
+.attente {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 1em;
+  font-size: clamp(1.25rem, 6vw, 2.5rem);
+  text-align: center;
 }

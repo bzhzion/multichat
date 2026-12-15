@@ -18,13 +18,20 @@ a {
   box-sizing: border-box;
 }
 
+a:focus-visible {
+  outline: 3px solid #FF8A8F;
+  outline-offset: 3px;
+}
+
 // Classe globale : les emotes sont construites dans components/Chats.tsx.
+// Leur taille suit celle du texte (en em), au lieu de rester à 28 px quel que soit l'écran.
 .emoteWrapper {
   display: inline;
 
   > img {
+    height: 1.25em;
+    width: auto;
     vertical-align: middle;
-    margin: -0.5rem 0;
-    position: relative;
+    margin: -0.15em 0.05em;
   }
 }

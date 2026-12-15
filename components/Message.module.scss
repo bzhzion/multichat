@@ -1,11 +1,11 @@
+// Toutes les mesures sont en em : elles suivent la taille du texte du flux, qui suit la largeur
+// de l'écran (voir Chats.module.scss).
 .messageWrapper {
   display: flex;
   align-items: center;
-  padding: 0.5rem 2rem;
-
-  * {
-    vertical-align: baseline;
-  }
+  padding-block: 0.25em;
+  // Encoche de l'iPhone en paysage : la marge ne descend jamais sous la zone sûre.
+  padding-inline: max(0.5em, env(safe-area-inset-left)) max(0.5em, env(safe-area-inset-right));
 
   .message {
     display: inline;
@@ -16,17 +16,8 @@
     overflow-wrap: anywhere;
 
     .channelName {
-      padding: 2px 3px;
-      border-radius: 4px;
       font-weight: bold;
-      margin-right: 4px;
-    }
-    .userName {
-      display: inline-block;
-      min-height: 22px;
-    }
-    .content {
-      word-wrap: break-word;
+      margin-right: 0.25em;
     }
   }
 }

@@ -7,6 +7,27 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et le p
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-15
+
+### Modifié
+
+- Mise en page entièrement adaptative, éprouvée sur six formats (320, 390, paysage 844 x 390,
+  tablette 768, 1280, 1920) : aucun débordement, chaque message en pleine largeur.
+- Taille du texte en `clamp(1.5rem, 1rem + 4vw, 4rem)` : environ 29 px sur un petit téléphone,
+  32 px sur un iPhone, 47 px sur une tablette, 64 px dès 1200 px. En paysage sur un téléphone, elle
+  se règle sur la hauteur.
+- Marges et emotes en `em` : elles suivent le texte. Les emotes passaient de 28 px fixes à 1,25 em
+  (de 36 à 80 px), chargées en taille 3.0 pour rester nettes.
+- Zones sûres de l'iPhone (`viewport-fit=cover`, `env(safe-area-inset-*)`) et hauteurs en `dvh`.
+- Accueil : titre et texte adaptatifs, adresse d'exemple qui se coupe, lien de 44 px de haut au
+  moins, contour de focus visible.
+
+### Corrigé
+
+- Le défilement automatique faisait aussi défiler la page parente quand l'overlay était intégré
+  dans une iframe (`scrollIntoView`) : il ne fait plus défiler que sa propre fenêtre.
+- Le défilement doux respecte `prefers-reduced-motion`.
+
 ## [1.0.2] - 2026-12-15
 
 ### Corrigé
