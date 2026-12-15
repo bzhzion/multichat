@@ -64,6 +64,7 @@ jobs:
           set -eu
           npx --yes wrangler@4 pages deploy out --project-name multichat --branch main --commit-hash "$GITHUB_SHA" --commit-dirty=true
 
-      # Controle sur l'EFFET : le site en ligne doit servir ce qui vient d'etre construit.
+      # Controle sur l'EFFET : le site en ligne doit servir ce qui vient d'etre construit. HTML
+      # compare sur le .pages.dev de production, assets sur le domaine (motif dans le script).
       - name: Verifier en ligne
-        run: node scripts/verifier-en-ligne.mjs https://multichat.onode.fr
+        run: node scripts/verifier-en-ligne.mjs https://multichat.onode.fr https://multichat-2ss.pages.dev

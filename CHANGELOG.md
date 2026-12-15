@@ -7,6 +7,15 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et le p
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-15
+
+### Corrigé
+
+- Contrôle en ligne de la publication : le HTML se compare sur `multichat-2ss.pages.dev`, les
+  assets sur `multichat.onode.fr`. Sur le domaine, Cloudflare injecte ses scripts dans le HTML et
+  la zone répond 403 aux IP du runner GitHub : la v1.0.0 était bien en ligne mais son contrôle
+  échouait sur ces deux pages.
+
 ## [1.0.0] - 2026-12-15
 
 ### Modifié
