@@ -1,0 +1,69 @@
+name: Publier le site
+
+# Publie out/ (export statique de Next.js) sur Cloudflare Pages, projet `multichat`, servi sur
+# multichat.onode.fr. Envoi direct, sans liaison GitHub : Cloudflare ne construit rien sur un push.
+# Convention du parc : rien ne se deploie sur un push de branche, seulement sur un tag vX.Y.Z ou a
+# la main.
+#
+# Runner GitHub et non runner du parc : ce depot appartient au compte painteau, hors de
+# l'organisation bzhzion qui porte les runners self-hosted.
+#
+# Secrets de DEPOT : CLOUDFLARE_API_TOKEN (droits Pages) et CLOUDFLARE_ACCOUNT_ID.
+
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Construire et publier le site
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WRANGLER_SEND_METRICS: 'false'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Secrets presents
+        run: |
+          set -eu
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "CLOUDFLARE_API_TOKEN vide (secret de depot manquant)"; exit 1; }
+          test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "CLOUDFLARE_ACCOUNT_ID vide (secret de depot manquant)"; exit 1; }
+
+      - name: Installer
+        run: npm ci
+
+      - name: Controler
+        run: |
+          set -eu
+          npm run lint
+          npm audit --omit=dev --audit-level=high
+
+      # next build verifie aussi les types. Le script postbuild retire out/404.html, sans quoi le
+      # repli SPA de Pages ne joue pas.
+      - name: Construire
+        run: npm run build
+
+      - name: Publier
+        run: |
+          set -eu
+          npx --yes wrangler@4 pages deploy out --project-name multichat --branch main --commit-hash "$GITHUB_SHA" --commit-dirty=true
+
+      # Controle sur l'EFFET : le site en ligne doit servir ce qui vient d'etre construit.
+      - name: Verifier en ligne
+        run: node scripts/verifier-en-ligne.mjs https://multichat.onode.fr

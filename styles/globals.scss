@@ -9,19 +9,20 @@ body {
 }
 
 a {
-  color: #DA0E1D;
-  text-decoration: none;
+  // 5,6:1 sur le fond ; le rouge d'origine (#DA0E1D) ne faisait que 2,5:1.
+  color: #FF8A8F;
+  text-decoration: underline;
 }
 
 * {
   box-sizing: border-box;
 }
 
-// todo: put this in Message.module.scss, somehow
+// Classe globale : les emotes sont construites dans components/Chats.tsx.
 .emoteWrapper {
   display: inline;
 
-  > span {
+  > img {
     vertical-align: middle;
     margin: -0.5rem 0;
     position: relative;

@@ -1,5 +1,3 @@
-import { useEffect, useState } from 'react';
-
 interface Color {
   background: string;
   foreground: string;
@@ -49,10 +47,5 @@ const generateColor = (input: string): Color => {
   };
 };
 
-export const useColor = (input: string): Color => {
-  const [color, setColor] = useState<Color>(getColorFromMap(input));
-
-  useEffect(() => setColor(getColorFromMap(input)), [input]);
-
-  return color!;
-};
+// La couleur est déterministe et mise en cache : aucun état React n'est utile.
+export const useColor = (input: string): Color => getColorFromMap(input);

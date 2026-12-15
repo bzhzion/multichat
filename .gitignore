@@ -1,3 +1,7 @@
 node_modules
 .next
+out
 .husky
+*.tsbuildinfo
+.wrangler
+next-env.d.ts

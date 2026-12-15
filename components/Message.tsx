@@ -6,7 +6,7 @@ export interface MessageType {
   id: string;
   userName: string;
   channelName: string;
-  content: (string | React.ReactElement)[];
+  content: React.ReactNode[];
 }
 
 const Message: React.FC<{ message: MessageType }> = ({ message }) => {
