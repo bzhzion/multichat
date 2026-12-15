@@ -20,6 +20,6 @@ jobs:
   trivy:
     uses: bzhzion/workflows-public/.github/workflows/security-scan.yml@main
     with:
-      runner: '["self-hosted","Linux","X64","docker"]'
+      runner: '"ubuntu-latest"'
     secrets:
       NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
