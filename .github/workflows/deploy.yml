@@ -5,8 +5,8 @@ name: Publier le site
 # Convention du parc : rien ne se deploie sur un push de branche, seulement sur un tag vX.Y.Z ou a
 # la main.
 #
-# Runner GitHub et non runner du parc : ce depot appartient au compte painteau, hors de
-# l'organisation bzhzion qui porte les runners self-hosted.
+# Runner GitHub et non runner self-hosted : le depot est public, le runner GitHub y est gratuit,
+# et un runner self-hosted n'a rien a faire derriere un depot public.
 #
 # Secrets de DEPOT : CLOUDFLARE_API_TOKEN (droits Pages) et CLOUDFLARE_ACCOUNT_ID.
 
