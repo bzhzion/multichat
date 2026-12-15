@@ -1,7 +1,7 @@
 name: Publier le site
 
 # Publie out/ (export statique de Next.js) sur Cloudflare Pages, projet `multichat`, servi sur
-# multichat.onode.fr. Envoi direct, sans liaison GitHub : Cloudflare ne construit rien sur un push.
+# multichat.breizhzion.com (et multichat.onode.fr). Envoi direct, sans liaison GitHub : Cloudflare ne construit rien sur un push.
 # Convention du parc : rien ne se deploie sur un push de branche, seulement sur un tag vX.Y.Z ou a
 # la main.
 #
@@ -67,4 +67,4 @@ jobs:
       # Controle sur l'EFFET : le site en ligne doit servir ce qui vient d'etre construit. HTML
       # compare sur le .pages.dev de production, assets sur le domaine (motif dans le script).
       - name: Verifier en ligne
-        run: node scripts/verifier-en-ligne.mjs https://multichat.onode.fr https://multichat-2ss.pages.dev
+        run: node scripts/verifier-en-ligne.mjs https://multichat.breizhzion.com https://multichat-2ss.pages.dev

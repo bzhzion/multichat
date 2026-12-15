@@ -3,11 +3,11 @@
 // on compare donc le CONTENU, octet par octet.
 //
 // Usage : node scripts/verifier-en-ligne.mjs <domaine> <pages.dev>
-//   node scripts/verifier-en-ligne.mjs https://multichat.onode.fr https://multichat-2ss.pages.dev
+//   node scripts/verifier-en-ligne.mjs https://multichat.breizhzion.com https://multichat-2ss.pages.dev
 //
 // Deux adresses, parce que le domaine proxifié ne peut pas servir de témoin pour le HTML :
 // - Cloudflare injecte ses scripts dans le HTML du domaine (le corps n'est plus celui construit) ;
-// - la zone onode.fr répond 403 (page de défi) aux IP de datacenter, donc au runner GitHub.
+// - une zone du compte peut répondre 403 (page de défi) aux IP de datacenter, donc au runner GitHub.
 // Le HTML (accueil et repli SPA) se compare donc sur le .pages.dev de PRODUCTION du projet, et
 // tous les assets sur le domaine : ils y sont servis tels quels, ce qui prouve que le domaine
 // sert bien ce déploiement-là.

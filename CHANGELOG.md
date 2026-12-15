@@ -7,8 +7,14 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et le p
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-15
+
 ### Modifié
 
+- Nouvelle adresse : <https://multichat.breizhzion.com> (`multichat.onode.fr` sert toujours le
+  même site). Le contrôle de publication vérifie désormais les assets sur cette adresse.
+- README réécrit : utilisation, fonctionnement, origine du projet et ce que la réécriture a
+  modernisé.
 - Dépôt public dans l'organisation `bzhzion`. Commentaire de `deploy.yml` mis à jour.
 
 ### Ajouté
