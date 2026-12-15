@@ -10,6 +10,10 @@
   .message {
     display: inline;
     position: relative;
+    // Élément flex : sans min-width: 0, il prend la largeur de son plus long mot et déborde.
+    min-width: 0;
+    // Un pseudo ou un mot plus long que l'écran se coupe au lieu de sortir de la boîte.
+    overflow-wrap: anywhere;
 
     .channelName {
       padding: 2px 3px;

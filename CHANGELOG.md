@@ -7,6 +7,18 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et le p
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-15
+
+### Corrigé
+
+- Affichage sur téléphone : les fonds colorés ne couvraient que la moitié de l'écran et le texte
+  débordait à droite. Trois causes : le flux en `100vw` (qui compte la barre de défilement), les
+  pseudos et mots longs qui ne se coupaient pas (`min-width: 0` et `overflow-wrap: anywhere`), et
+  une balise viewport sans `initial-scale=1`, qui laissait Safari iOS dézoomer toute la page dès
+  qu'un contenu débordait.
+- Taille du texte adaptée à l'écran : `clamp(1.5rem, 8vw, 4rem)`, soit 64 px au plus comme avant
+  pour un overlay en 1080p, environ 31 px sur un téléphone.
+
 ## [1.0.1] - 2026-12-15
 
 ### Corrigé

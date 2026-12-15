@@ -1,9 +1,8 @@
 .feed {
   display: flex;
   flex-direction: column;
-  width: 100vw;
-  font-size: 4em;
+  // 100 % et non 100vw : 100vw compte la barre de défilement et fait déborder la page.
+  width: 100%;
+  // 64 px au plus (overlay OBS en 1080p), plus petit sur un écran étroit.
+  font-size: clamp(1.5rem, 8vw, 4rem);
 }
-
-
-
