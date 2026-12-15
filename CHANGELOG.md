@@ -7,6 +7,8 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et le p
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-15
+
 ### Modifié
 
 - Next.js 12.3.5 passe en 16.5.2, React 17 en 19.3, `@twurple/chat` 5 en 8.2, TypeScript 4 en 5,
