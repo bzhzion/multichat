@@ -21,11 +21,8 @@ les emotes et les couleurs de pseudo. Pour un overlay, ajouter l'adresse comme s
 ## Comment ça marche
 
 - **Aucun serveur.** Le site est une page statique. C'est le navigateur qui se connecte lui-même,
-  en anonyme, au chat Twitch (`@twurple/chat`) : pas de compte, pas de jeton, aucun secret, et rien
-  ne passe par nous.
+  en anonyme, au chat Twitch (`@twurple/chat`) : pas de compte à créer, et rien ne passe par nous.
 - **Une seule page pour toutes les adresses.** Les chaînes se lisent dans l'adresse du navigateur.
-  Cloudflare Pages sert la même page pour toute adresse inconnue, à condition que le site n'ait
-  pas de `404.html` à la racine : `scripts/postbuild.mjs` retire celui que Next.js exporte.
 - **Mémoire bornée.** Seuls les 200 derniers messages sont gardés, pour qu'un overlay ouvert des
   heures ne grossisse pas sans fin.
 - **Adaptatif.** Le texte suit la taille de l'écran (environ 32 px sur un iPhone, 64 px en 1080p),
@@ -58,17 +55,7 @@ npm install
 npm run dev        # serveur de développement
 npm run lint
 npm run build      # export statique dans out/
-npx wrangler pages dev out --port 8091   # sert out/ comme Cloudflare Pages
 ```
-
-Hook de changelog, une fois par clone : `git config core.hooksPath .githooks`.
-
-## Publication
-
-Sur tag `vX.Y.Z` seulement (`.github/workflows/deploy.yml`) : lint, `npm audit`, construction,
-envoi au projet Cloudflare Pages `multichat`, puis `scripts/verifier-en-ligne.mjs`, qui compare le
-site en ligne à la construction, fichier par fichier. Secrets de dépôt : `CLOUDFLARE_API_TOKEN` et
-`CLOUDFLARE_ACCOUNT_ID`.
 
 ## Licence
 
