@@ -32,6 +32,13 @@ test('un segment mal encodé est ignoré sans lever', () => {
   assert.deepEqual(lireChaines('/zerator/%E0%A4%A/ponce'), ['zerator', 'ponce']);
 });
 
+test('une balise ou un ordre IRC glissé dans l\'adresse est ignoré', () => {
+  assert.deepEqual(lireChaines('/%3Cimg%20src=x%20onerror=alert(1)%3E/zerator'), ['zerator']);
+  // Retour à la ligne encodé : sans le filtre, il ajouterait un ordre IRC après le JOIN.
+  assert.deepEqual(lireChaines('/zerator%0D%0APRIVMSG%20%23ponce%20:pirate/mistermv'), ['mistermv']);
+  assert.deepEqual(lireChaines('/javascript:alert(1)/ponce'), ['ponce']);
+});
+
 test('un segment invalide ou trop long est ignoré', () => {
   assert.deepEqual(lireChaines('/a.b/<script>/' + 'x'.repeat(26) + '/ok_1'), ['ok_1']);
 });

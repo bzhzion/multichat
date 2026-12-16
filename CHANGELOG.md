@@ -7,6 +7,15 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et le p
 
 ## [Unreleased]
 
+### Ajouté
+
+- Tests des adresses piégées (balise HTML, retour à la ligne suivi d'un ordre IRC, `javascript:`).
+
+### Sécurité
+
+- Le déploiement utilise un jeton Cloudflare limité aux droits Pages, au lieu d'un jeton qui
+  ouvrait aussi Workers, R2 et D1.
+
 ## [1.2.0] - 2026-12-16
 
 ### Sécurité
