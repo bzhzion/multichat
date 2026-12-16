@@ -7,6 +7,12 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et le p
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-16
+
+### Corrigé
+
+- Le lien GitHub de la page d'accueil pointait encore vers l'ancien dépôt `painteau/multichat`.
+
 ### Modifié
 
 - README allégé : plus de section sur la publication ni sur les secrets du dépôt.

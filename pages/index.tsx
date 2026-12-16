@@ -49,7 +49,7 @@ const Home: NextPage = () => {
       </p>
       <p>
         <a
-          href='https://github.com/painteau/multichat'
+          href='https://github.com/bzhzion/multichat'
           target='_blank'
           rel='noreferrer'
         >
