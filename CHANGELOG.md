@@ -7,6 +7,29 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et le p
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-16
+
+### Sécurité
+
+- Les caractères invisibles qui changent l'ordre d'affichage (forçage droite-à-gauche U+202E,
+  isolats, marques bidi, contrôles, BOM, espace de largeur nulle) sont retirés des messages et des
+  pseudos : n'importe quel compte Twitch pouvait faire lire dans l'overlay autre chose que ce qui
+  était écrit (`utils/texte.ts`).
+- En-têtes de sécurité servis par Pages (`out/_headers`, écrit au `postbuild`) : CSP stricte (les
+  scripts du site et, par empreinte, le script en ligne de Next.js ; emotes Twitch et WebSocket du
+  chat seulement), HSTS, `Referrer-Policy: no-referrer`, `Permissions-Policy`,
+  `Cross-Origin-Opener-Policy`. Le contrôle de publication vérifie qu'ils sont servis tels quels.
+
+### Corrigé
+
+- Une adresse avec un segment mal encodé (`/zerator/%E0%A4%A`) laissait une page blanche : le
+  segment est maintenant ignoré.
+
+### Ajouté
+
+- Tests (`npm test`, `tests/texte.test.ts`), lancés par la CI avant la construction ; prouvés
+  rouges en retirant chacun des deux correctifs.
+
 ## [1.1.2] - 2026-12-16
 
 ### Corrigé

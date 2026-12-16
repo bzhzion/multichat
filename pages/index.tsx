@@ -2,15 +2,11 @@ import type { NextPage } from 'next';
 import Head from 'next/head';
 import React, { useMemo, useSyncExternalStore } from 'react';
 import Chats from '../components/Chats';
+import { lireChaines } from '../utils/texte';
 import styles from './index.module.scss';
 
 // Le site est exporté en statique : une seule page sert toutes les adresses.
 // Les chaînes se lisent donc dans l'adresse du navigateur, pas dans le routeur.
-const lireChaines = (chemin: string): string[] =>
-  chemin
-    .split('/')
-    .map((segment) => decodeURIComponent(segment).trim().toLowerCase())
-    .filter((segment) => /^[a-z0-9_]{1,25}$/.test(segment));
 
 // L'adresse ne change pas sans rechargement : rien à écouter.
 const sAbonner = () => () => {};

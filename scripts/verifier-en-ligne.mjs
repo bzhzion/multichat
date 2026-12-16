@@ -57,6 +57,32 @@ const index = readFileSync(join(racine, 'index.html'));
 await comparer(pagesDev, '/', index);
 // Le repli SPA : une adresse de chaînes doit servir la même page.
 await comparer(pagesDev, '/zerator/mistermv/ponce', index);
+// En-têtes de sécurité : ceux de out/_headers doivent être servis tels quels. La CSP porte les
+// empreintes des scripts en ligne de CETTE construction : une CSP périmée bloquerait le site.
+const attendus = Object.fromEntries(
+  readFileSync(join(racine, '_headers'), 'utf8')
+    .split('\n')
+    .filter((l) => /^\s+[A-Za-z-]+:/.test(l))
+    .map((l) => {
+      const i = l.indexOf(':');
+      return [l.slice(0, i).trim().toLowerCase(), l.slice(i + 1).trim()];
+    })
+);
+for (let essai = 1; essai <= ESSAIS; essai++) {
+  const reponse = await fetch(`${pagesDev}/?verif=${Date.now()}`, { redirect: 'manual' });
+  const ecarts = Object.entries(attendus).filter(([nom, valeur]) => reponse.headers.get(nom) !== valeur);
+  if (ecarts.length === 0) {
+    console.log(`OK  en-têtes de sécurité (${Object.keys(attendus).length}) sur ${pagesDev}`);
+    break;
+  }
+  if (essai === ESSAIS) {
+    for (const [nom] of ecarts) console.error(`ÉCHEC en-tête ${nom} : ${reponse.headers.get(nom)}`);
+    echecs++;
+    break;
+  }
+  await new Promise((r) => setTimeout(r, 6000));
+}
+
 for (const fichier of fichiers(join(racine, '_next'))) {
   await comparer(domaine, '/' + relative(racine, fichier).split(sep).join('/'), readFileSync(fichier));
 }

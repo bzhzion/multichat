@@ -52,6 +52,7 @@ jobs:
         run: |
           set -eu
           npm run lint
+          npm test
           npm audit --omit=dev --audit-level=high
 
       # next build verifie aussi les types. Le script postbuild retire out/404.html, sans quoi le

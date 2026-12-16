@@ -5,6 +5,7 @@ import {
 } from '@twurple/chat';
 import Head from 'next/head';
 import React, { useEffect, useState } from 'react';
+import { nettoyerTexte } from '../utils/texte';
 import Message, { MessageType } from './Message';
 import styles from './Chats.module.scss';
 
@@ -46,7 +47,7 @@ const Chats: React.FC<{ channels: string[] }> = ({ channels }) => {
           if (part.type === 'cheer') {
             return <span key={`cheer-${index}`}>{part.name + part.amount}</span>;
           }
-          return <span key={`text-${index}`}>{part.text}</span>;
+          return <span key={`text-${index}`}>{nettoyerTexte(part.text)}</span>;
         }
       );
 
@@ -55,7 +56,7 @@ const Chats: React.FC<{ channels: string[] }> = ({ channels }) => {
           ...m,
           {
             id: msg.id,
-            userName: msg.userInfo.displayName,
+            userName: nettoyerTexte(msg.userInfo.displayName),
             channelName: channel,
             content,
           },
